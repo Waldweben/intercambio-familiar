@@ -5,7 +5,7 @@ const personas = [
     ] },
     { nombre: "CITLALI", color: "#ff3131", foto: "img/citlali.jpg", regalos: [{ img: "img/citlali/regalo1.webp", txt: '<strong>Escoba Jalador Para Barrer</strong><br><a href="https://articulo.mercadolibre.com.mx/MLM-829755594-escoba-jalador-para-barrer-con-mango-ajustable-_JM#origin=share&sid=share&action=more" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' },
         { img: "img/citlali/regalo2.webp", txt: '<strong>Escurridor De Platos 2 Niveles</strong><br><a href="https://www.mercadolibre.com.mx/escurridor-de-platos-2-niveles-con-360-drenaje-dutomatico/up/MLMU2912076738?pdp_filters=item_id%3AMLM2209001055#origin=share&sid=share&wid=MLM2209001055&action=more" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' },
-         { img: "img/citlali/regalo2.webp", txt: '<strong>Set De Utensilios Cocina</strong><br><a href="https://articulo.mercadolibre.com.mx/MLM-2502117227-set-de-utensilios-cocina-silicona-de-grado-alimenticio-10pzs-_JM#origin=share&sid=share&action=more" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' }
+         { img: "img/citlali/regalo3.webp", txt: '<strong>Set De Utensilios Cocina</strong><br><a href="https://articulo.mercadolibre.com.mx/MLM-2502117227-set-de-utensilios-cocina-silicona-de-grado-alimenticio-10pzs-_JM#origin=share&sid=share&action=more" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' }
     ] },
     { nombre: "JESÚS", color: "#143dff", foto: "img/jesus.jpg", regalos: [{ img: "img/jesus/regalo1.avif", txt: '<strong>Chaqueta Vintage</strong><br>Doy diferencia<br><a href="https://share.temu.com/xDZ48CiGGeA" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' },
         { img: "img/jesus/regalo2.webp", txt: '<strong>Kit de barba</strong><br><a href="https://www.mercadolibre.com.mx/kit-barba-cuidado-para-regalos-para-hombre-14pcs-jrff-gwky-incluido-champu-para-barba-crema-para-barba-aceite-para-barba-peine-cepillo-tijeras-maquinilla-de-afeitar-y-bolsa-de-almacenamiento/p/MLM48921991?pdp_filters=item_id%3AMLM3865923604#origin=share&sid=share&wid=MLM3865923604&action=whatsapp&gid=1&pid=1" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' },
@@ -30,3 +30,4 @@ const personas = [
     ] },
     { nombre: "BEBÉ", color: "#ff8b58", foto: "img/bebe.jpg", regalos: [] }
 ];
+
