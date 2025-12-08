@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Persona</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos exclusivos para persona.html -->
+    <style>
+        /* Fondo general */
+        body {
+            background: #111;      /* Fondo oscuro elegante */
+            color: white;
+        }
+
+        /* Contenedor principal */
+        .contenedor-persona {
+            min-height: 100vh;
+        }
+
+        /* Animación de aparición suave (fade + slide) para la foto */
+        #foto-persona {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: aparecerFoto 0.9s ease-out forwards;
+        }
+
+        @keyframes aparecerFoto {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animación para los botones */
+        .btn-animado {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: aparecerBoton 0.7s ease-out forwards;
+        }
+
+        .btn-animado:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .btn-animado:nth-child(2) {
+            animation-delay: 0.35s;
+        }
+
+        @keyframes aparecerBoton {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Nombre con una animación ligera */
+        #nombre-persona {
+            opacity: 0;
+            animation: fadeInNombre 0.8s ease forwards;
+        }
+
+        @keyframes fadeInNombre {
+            to { opacity: 1; }
+        }
+
+        /* Contenedor de regalos */
+        #regalos {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .regalo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .regalo-item img {
+            width: 80px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .sin-regalos {
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+
+</head>
+
+<body onload="cargarPersona()">
+
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center contenedor-persona p-4">
+
+    <!-- Nombre -->
+    <h1 id="nombre-persona" class="fw-bold mb-4 text-center"></h1>
+
+    <!-- Foto (usa background-image desde JS) -->
+    <div id="foto-persona" class="mb-4"></div>
+
+    <!-- Botones -->
+    <div class="d-flex flex-column gap-2 mt-4" style="width: 200px;">
+        <button id="btn-lista" class="btn btn-primary fw-bold w-100 btn-animado">VER REGALOS</button>
+        <button id="btn-regresar" class="btn btn-secondary fw-bold w-100 btn-animado">REGRESAR</button>
+    </div>
+
+    <!-- Contenedor para la lista de regalos -->
+    <div id="regalos" class="mt-4"></div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Archivos JavaScript -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

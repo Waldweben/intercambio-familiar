@@ -1,0 +1,288 @@
+/* ---- ESTILO BASE (PC y teléfonos en horizontal) ---- */
+/* Esto aplica cuando el ancho es mayor que la altura */
+body.lista-page {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#menu {
+    display: flex;
+    flex-direction: row;   /* HORIZONTAL por defecto */
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;      /* Scroll horizontal si es necesario */
+    padding: 15px;
+}
+
+/* ---- VISTA PC ---- */
+@media (min-width: 1025px) {
+    html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden; /* no scroll vertical */
+    }
+
+    #menu {
+        display: flex;
+        flex-direction: row;
+        height: 100vh;           /* cada tarjeta ocupa el alto total */
+        width: 100vw;
+        overflow: hidden;        /* sin scroll */
+    }
+
+    .name-card {
+        flex: 1;                 /* divide el ancho equitativamente */
+        height: 100vh;           
+        position: relative;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        background: #000;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Fondo */
+    .name-card .bg-img {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: blur(6px) brightness(0.6);
+        transform: scale(1.1);
+    }
+
+    .name-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+    }
+
+    /* Contenido ROTADO */
+    .name-card .content {
+        position: relative;
+        z-index: 2;
+        font-size: 3rem;
+        color: white;
+        font-weight: bold;
+        transform: rotate(-90deg);  /* 🔥 texto vertical rotado */
+        white-space: nowrap;
+    }
+}
+/* ---- SMARTPHONE: VERTICAL (portrait) ---- */
+@media (max-width: 1024px) and (orientation: portrait) {
+
+    #menu {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        overflow: visible;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .name-card {
+        width: 100%;
+        height: 60px;
+        min-height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .name-card .bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        filter: blur(4px);
+        transform: scale(1.1);
+        z-index: 1;
+    }
+
+    .name-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 2;
+    }
+
+    /* Contenido normal, centrado y horizontal */
+    .name-card .content {
+        position: relative;
+        z-index: 3;
+        transform: rotate(0deg) !important;
+        font-size: 28px;
+        font-weight: 700;
+        color: white;
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   SMARTPHONE HORIZONTAL: landscape + fallback por altura
+   (Pegar AL FINAL de styles.css para que sobrescriba reglas)
+   ========================================================= */
+
+/* 1) Query principal por orientation (landscape) */
+@media (max-width: 1024px) and (orientation: landscape) {
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  /* Menu en columna (uno debajo de otro) */
+  #menu {
+        display: flex;
+        flex-direction: row;
+        height: 100vh;           /* cada tarjeta ocupa el alto total */
+        width: 100vw;
+        overflow: hidden;        /* sin scroll */
+  }
+
+  .name-card {
+    flex: 1;                 /* divide el ancho equitativamente */
+        height: 100vh;           
+        position: relative;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        background: #000;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+  }
+
+  /* bg-img y overlay deben existir y estar visibles */
+  .name-card .bg-img {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: blur(6px) brightness(0.6);
+        transform: scale(1.1);
+    }
+
+   .name-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+    }
+
+   .name-card .content {
+        position: relative;
+        z-index: 2;
+        font-size: 3rem;
+        color: white;
+        font-weight: bold;
+        transform: rotate(-90deg);  /* 🔥 texto vertical rotado */
+        white-space: nowrap;
+    }
+}
+
+/* 2) Fallback: algunos dispositivos no reportan orientation correctamente,
+   usamos la altura del viewport para detectarlo (landscape tiene altura baja) */
+@media (max-width: 1024px) and (max-height: 520px) {
+  /* Reaplicamos las mismas reglas del bloque anterior */
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+   /* Menu en columna (uno debajo de otro) */
+  #menu {
+        display: flex;
+        flex-direction: row;
+        height: 100vh;           /* cada tarjeta ocupa el alto total */
+        width: 100vw;
+        overflow: hidden;        /* sin scroll */
+  }
+
+  .name-card {
+    flex: 1;                 /* divide el ancho equitativamente */
+        height: 100vh;           
+        position: relative;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        background: #000;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+  }
+
+  /* bg-img y overlay deben existir y estar visibles */
+  .name-card .bg-img {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: blur(6px) brightness(0.6);
+        transform: scale(1.1);
+    }
+
+   .name-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+    }
+
+   .name-card .content {
+        position: relative;
+        z-index: 2;
+        font-size: 3rem;
+        color: white;
+        font-weight: bold;
+        transform: rotate(-90deg);  /* 🔥 texto vertical rotado */
+        white-space: nowrap;
+    }
+}
+/* ==== ESTILOS ESPECÍFICOS PARA lista.html ==== */
+
+/* Texto de tarjetas */
+.lista-card-text {
+    color: #ddd !important;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Contenedor de imagen cuadrada */
+.regalo-img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Cuadrado perfecto */
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Imagen dentro del cuadrado (crop centrado) */
+.regalo-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Mantiene proporción */
+    object-position: center;
+    display: block;
+}
+
+.card-fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInCard .6s ease forwards;
+}
+
+@keyframes fadeInCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
