@@ -1,5 +1,5 @@
 const personas = [
-    { nombre: "MAGRO",  color: "#ff009d", foto: "img/magro.jpg", regalos: [{ img: "img/magro/regalo1.webp", txt: '<strong>Tenis Para Mujer Nike Air</strong><br>Mi Pá pone la diferencia. Talla 24<br><a href="https://articulo.mercadolibre.com.mx/MLM-2353695707-tenis-para-mujer-nike-air-max-portal-verde-hf3053-016-_JM?attributes=COLOR_SECONDARY_COLOR%3AQ0HDkcOTTi9BTEFCQVNUUk8vVkVMQQ%3D%3D%2CSIZE%3AMjQuNSBNWA%3D%3D#" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' }] },
+    { nombre: "MAGRO",  color: "#ff009d", foto: "img/magro.jpg", regalos: [{ img: "img/magro/regalo2.jpg", txt: '<strong>PANTALONES</strong><br> Son dos pantalones talla 49, talla 40. Un azul y un negro' }] },
     { nombre: "SEÑOR", color: "#8b3eff", foto: "img/senor.jpg", regalos: [{ img: "img/senor/regalo1.jpg", txt: '<strong>Nautica Sudadera de Forro Polar</strong><br>Talla G<br><a href="https://a.co/d/bv10diW" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' },
         { img: "img/senor/regalo2.jpg", txt: '<strong>Nautica Sudadera de Forro Polar</strong><br>Talla G<br><a href="https://a.co/d/hORs48b" target="_blank"><strong>ENLACE A LA TIENDA</strong></a>' }
     ] },
@@ -30,4 +30,5 @@ const personas = [
     ] },
     { nombre: "BEBÉ", color: "#ff8b58", foto: "img/bebe.jpg", regalos: [] }
 ];
+
 
